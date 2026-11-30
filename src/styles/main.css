@@ -1,0 +1,107 @@
+:root {
+  /* Surface & Border */
+  --bg-canvas: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEFEC;
+  --border-hairline: #E4E4E0;
+  --border-strong: #D0D0CA;
+
+  /* Typography Ink */
+  --ink-primary: #111111;
+  --ink-secondary: #4A4A4E;
+  --ink-muted: #76767C;
+  --ink-subtle: #A1A1A7;
+
+  /* Optical Ice-Cyan Hologram (Light Mode) */
+  --holo-beam-top: rgba(135, 206, 250, 0.04);
+  --holo-beam-mid: rgba(135, 206, 250, 0.24);
+  --holo-beam-bot: rgba(175, 224, 255, 0.42);
+  --holo-edge: rgba(88, 166, 228, 0.48);
+  --holo-glow: rgba(120, 195, 248, 0.34);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 300ms;
+  --duration-slow: 520ms;
+
+  /* Layout */
+  --container-pad: 48px;
+  --topbar-height: 68px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --container-pad: 24px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 1.5px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: var(--container-pad);
+}
+
+/* View transition */
+.view-fade-enter-active,
+.view-fade-leave-active {
+  transition: opacity var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.view-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.view-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
