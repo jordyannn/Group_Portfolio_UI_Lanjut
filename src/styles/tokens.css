@@ -1,0 +1,61 @@
+/* Design tokens derived from STYLE.md (Studio 05: Minimalist Editorial & Light-Mode Hologram) */
+:root {
+  /* Surface & Border (Light Mode) */
+  --bg-canvas: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEFEC;
+  --border-hairline: #E4E4E0;
+  --border-strong: #D0D0CA;
+
+  /* Typography Ink */
+  --ink-primary: #111111;
+  --ink-secondary: #4A4A4E;
+  --ink-muted: #76767C;
+  --ink-subtle: #A1A1A7;
+
+  /* Dark Monochrome Portrait Frame */
+  --frame-dark-top: #1B1B1D;
+  --frame-dark-bot: #0E0E10;
+
+  /* Optical Ice-Cyan Hologram (Light Mode) */
+  --holo-beam-top: rgba(135, 206, 250, 0.04);
+  --holo-beam-mid: rgba(135, 206, 250, 0.24);
+  --holo-beam-bot: rgba(175, 224, 255, 0.42);
+  --holo-edge: rgba(88, 166, 228, 0.48);
+  --holo-glow: rgba(120, 195, 248, 0.34);
+
+  /* Typography Families */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Base-8 Spatial System */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout & Spacing */
+  --container-max: 1440px;
+  --gutter-x: var(--space-12);
+  --topbar-height: 68px;
+  --radius-card: 20px;
+  --radius-inner: 12px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-soft: 0 6px 24px rgba(17, 17, 17, 0.04);
+  --shadow-focal: 0 10px 26px rgba(17, 17, 17, 0.18);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter-x: 24px;
+  }
+}
