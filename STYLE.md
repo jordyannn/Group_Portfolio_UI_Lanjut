@@ -1,4 +1,4 @@
-# Style Guide — Studio 05 (Minimalist Editorial & Light-Mode Hologram)
+# Style Guide — Studio 04 (Minimalist Editorial & Light-Mode Hologram)
 
 Panduan desain ini disusun dengan prinsip **Anti-Slop Minimalist**: bebas dari dekorasi AI generik, bebas dari gradasi ungu/indigo klise, bebas dari *vanity metrics*, dan fokus pada tipografi, ruang kosong (*negative space*), serta kejelasan struktur.
 

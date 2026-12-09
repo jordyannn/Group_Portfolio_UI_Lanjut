@@ -1,5 +1,8 @@
-import { createApp } from 'vue'
-import './styles/main.css'
-import App from './App.vue'
+import { createApp } from 'vue';
+import 'lenis/dist/lenis.css';
+import './styles/tokens.css';
+import './styles/main.css';
+import App from './App.vue';
+import router from './router';
 
-createApp(App).mount('#app')
+createApp(App).use(router).mount('#app');
