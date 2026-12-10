@@ -16,17 +16,17 @@ const TEAM_MEMBERS = [
     linkedin: 'https://www.linkedin.com/in/nadyacal/'
   },
   {
-    id: 'member-2',
-    name: 'To be added',
-    role: 'To be added',
-    isPending: true,
+    id: 'jordan',
+    name: 'Jordan',
+    role: 'Fullstack Software & DevOps Engineer',
+    isPending: false,
     tilt: -1.5,
-    avatar: '',
-    skills: ['To be added'],
-    tools: [],
-    bio: 'Profil anggota tim akan segera ditambahkan.',
-    github: '',
-    linkedin: ''
+    avatar: '/foto/jordan/profile-editorial.webp',
+    skills: ['Fullstack Web Apps', 'Backend APIs', 'Containerized Setups'],
+    tools: ['Next.js', '.NET 10', 'Laravel', 'FastAPI', 'PostgreSQL', 'Kubernetes'],
+    bio: 'I build fullstack web apps, backend APIs, and containerized setups for real teams.',
+    github: 'https://github.com/jordyannn',
+    linkedin: 'https://github.com/jordyannn'
   },
   {
     id: 'member-3',

@@ -256,25 +256,17 @@ export const teamMembers = [
     id: 'jordan',
     index: '01',
     name: 'Jordan',
-    role: 'Design Systems Lead',
+    role: 'Fullstack Software & DevOps Engineer',
     location: 'Jakarta, ID',
-    bio: 'Explores the intersection of typographic clarity and interactive systems. Focused on stripping away visual noise until only deliberate structure and quiet proportion remain.',
-    skills: ['Design Tokens', 'Component API', 'Editorial Layout', 'Prototyping', 'Vue 3'],
-    note: 'Tokens & systems',
+    bio: 'I build fullstack web apps, backend APIs, and containerized setups for real teams.',
+    skills: ['Next.js', '.NET 10', 'Laravel', 'FastAPI', 'PostgreSQL', 'Kubernetes'],
+    note: 'Fullstack & DevOps',
     accent: '#5cffc0',
-    avatar: createArtwork({
-      bg1: '#06070a',
-      bg2: '#0e2d33',
-      glow: '#267176',
-      accent: '#5cffc0',
-      pattern: 'portrait',
-      code: 'MEMBER 01',
-      label: 'Jordan · Design Systems Lead',
-    }),
+    avatar: '/foto/jordan/profile-editorial.webp',
     links: {
-      email: 'mailto:jordan@studio05.design',
-      github: 'https://github.com/studio05-team',
-      linkedin: 'https://linkedin.com/company/studio05-design',
+      email: 'mailto:jordantvyt1@gmail.com',
+      github: 'https://github.com/jordyannn',
+      linkedin: 'https://github.com/jordyannn',
     },
   },
   {
@@ -753,6 +745,111 @@ export const projects = [
         memberName: 'Marta',
         role: 'UX & Wayfinding Lead',
         contribution: 'Validated invoice reconciliation tasks through moderated usability tests.',
+      },
+    ],
+  },
+  {
+    id: 'fin-iq',
+    index: '07',
+    title: 'Fin.IQ — AI Wealth Management',
+    category: 'Fullstack & DevOps',
+    year: '2026',
+    featured: true,
+    accent: '#5cffc0',
+    summary:
+      'Multi-account double-entry financial intelligence platform with AI advisor prompting, Redis caching, and Kubernetes (K3s) microservices deployment.',
+    overview:
+      'Architected a fullstack wealth management platform with Next.js 15, TypeScript, Drizzle ORM, PostgreSQL, Redis, and automated GitHub Actions CI/CD to K3s with Playwright E2E verification.',
+    thumbnail: '/foto/jordan/fin-iq-dashboard.png',
+    techStack: ['Next.js 15', 'TypeScript', 'PostgreSQL', 'Redis', 'Kubernetes (K3s)', 'Playwright'],
+    liveUrl: 'https://github.com/jordyannn',
+    repoUrl: 'https://github.com/jordyannn',
+    outcomes: [
+      'Multi-account double-entry transaction engine with milestone projections.',
+      'Automated K3s microservices deployment with HPA and GitHub Actions CI/CD.',
+    ],
+    gallery: [
+      {
+        caption: 'Fin.IQ Overview Dashboard & Analytics',
+        image: '/foto/jordan/fin-iq-dashboard.png',
+      },
+    ],
+    contributions: [
+      {
+        memberId: 'jordan',
+        memberName: 'Jordan',
+        role: 'Lead Fullstack Engineer & DevOps Architect',
+        contribution: 'Designed the microservices architecture, database schema, AI advisor integration, and K3s CI/CD pipeline.',
+      },
+    ],
+  },
+  {
+    id: 'lps-workflow-management',
+    index: '08',
+    title: 'LPS Workflow Management',
+    category: 'Enterprise Portal',
+    year: '2026',
+    featured: true,
+    accent: '#5cffc0',
+    summary:
+      'Institutional application lifecycle monitoring dashboard built with .NET 10 Web API, Entity Framework Core, MySQL 8.0, and Next.js 16.',
+    overview:
+      'Implemented an institutional workflow dashboard adhering to the LPS Corporate Operations Design System with OpenAPI/Swagger contracts and keyboard-navigable popovers.',
+    thumbnail: '/foto/jordan/lps-workflow.png',
+    techStack: ['.NET 10 Web API', 'EF Core', 'MySQL 8.0', 'Next.js 16', 'Tailwind CSS'],
+    liveUrl: 'https://github.com/jordyannn',
+    repoUrl: 'https://github.com/jordyannn',
+    outcomes: [
+      'RESTful .NET 10 Web API with full OpenAPI/Swagger documentation.',
+      'Custom keyboard-navigable UI popovers with auto-flip viewport detection.',
+    ],
+    gallery: [
+      {
+        caption: 'LPS Institutional Lifecycle Dashboard',
+        image: '/foto/jordan/lps-workflow.png',
+      },
+    ],
+    contributions: [
+      {
+        memberId: 'jordan',
+        memberName: 'Jordan',
+        role: 'Fullstack Engineer',
+        contribution: 'Built both the .NET 10 Web API backend and Next.js 16 frontend dashboard.',
+      },
+    ],
+  },
+  {
+    id: 'kwu-brread',
+    index: '09',
+    title: 'KWU-BRREAD — 3D Bakery Platform',
+    category: 'Creative Web & 3D',
+    year: '2025',
+    featured: true,
+    accent: '#5cffc0',
+    summary:
+      'Artisan bakery e-commerce platform featuring real-time Three.js 3D product rendering, interactive Bread Builder, and security hardening.',
+    overview:
+      'Combined Laravel 13, Three.js PBR shaders, Alpine.js, Tailwind CSS v4, and Supabase PostgreSQL with pentest security hardening (IP-rate limiting and parameter tampering prevention).',
+    thumbnail: '/foto/jordan/kwu-brread-3d.png',
+    techStack: ['Laravel 13', 'Three.js', 'Alpine.js', 'Tailwind CSS v4', 'Supabase'],
+    liveUrl: 'https://github.com/jordyannn',
+    repoUrl: 'https://github.com/jordyannn',
+    outcomes: [
+      'Real-time 3D bread showcase and interactive customizer.',
+      'Full backoffice suite (Orders, MRP, Sales, HR) with pentest hardening.',
+    ],
+    gallery: [
+      {
+        caption: 'Interactive 3D Bakery Showcase',
+        image: '/foto/jordan/kwu-brread-3d.png',
+      },
+    ],
+    contributions: [
+      {
+        memberId: 'jordan',
+        memberName: 'Jordan',
+        role: 'Fullstack Creative Technologist & Security Engineer',
+        contribution: 'Implemented Three.js 3D rendering, backoffice modules, and security hardening.',
       },
     ],
   },
