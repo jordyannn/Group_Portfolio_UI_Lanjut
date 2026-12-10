@@ -94,32 +94,6 @@ export async function fetchTeamProjects(simulateMode = 'normal') {
         ]
       },
       {
-        title: 'LPS Workflow Management',
-        category: 'Web App',
-        year: '2026',
-        summary: 'Institutional application lifecycle monitoring dashboard built with .NET 10 Web API, EF Core, MySQL 8.0, and Next.js 16.',
-        background: 'Adheres to the LPS Corporate Operations Design System with OpenAPI/Swagger contracts and keyboard-navigable popovers.',
-        objectives: [
-          'Streamline institutional project lifecycle tracking across departments.',
-          'Deliver clean OpenAPI/Swagger contracts and accessible UI controls.'
-        ],
-        features: [
-          'Institutional lifecycle monitoring dashboard',
-          'RESTful .NET 10 Web API with Swagger',
-          'Keyboard-navigable auto-flip popovers'
-        ],
-        techStack: ['.NET 10 Web API', 'EF Core', 'MySQL 8.0', 'Next.js 16', 'Tailwind CSS'],
-        thumbnail: '/foto/jordan/lps-workflow.png',
-        contributions: [
-          {
-            memberId: 'jordan',
-            memberName: 'Jordan',
-            role: 'Fullstack Engineer',
-            contribution: 'Built both the .NET 10 Web API backend and Next.js 16 frontend dashboard.'
-          }
-        ]
-      },
-      {
         title: 'KWU-BRREAD — 3D Bakery Platform',
         category: 'Design System',
         year: '2025',
@@ -198,32 +172,6 @@ export async function fetchTeamProjects(simulateMode = 'normal') {
             memberName: 'Jordan',
             role: 'Lead Fullstack & DevOps Architect',
             contribution: 'Designed the microservices architecture, database schema, AI advisor integration, and K3s CI/CD pipeline.'
-          }
-        ]
-      },
-      {
-        title: 'LPS Workflow Management',
-        category: 'Web App',
-        year: '2026',
-        summary: 'Institutional application lifecycle monitoring dashboard built with .NET 10 Web API, EF Core, MySQL 8.0, and Next.js 16.',
-        background: 'Adheres to the LPS Corporate Operations Design System with OpenAPI/Swagger contracts and keyboard-navigable popovers.',
-        objectives: [
-          'Streamline institutional project lifecycle tracking across departments.',
-          'Deliver clean OpenAPI/Swagger contracts and accessible UI controls.'
-        ],
-        features: [
-          'Institutional lifecycle monitoring dashboard',
-          'RESTful .NET 10 Web API with Swagger',
-          'Keyboard-navigable auto-flip popovers'
-        ],
-        techStack: ['.NET 10 Web API', 'EF Core', 'MySQL 8.0', 'Next.js 16', 'Tailwind CSS'],
-        thumbnail: '/foto/jordan/lps-workflow.png',
-        contributions: [
-          {
-            memberId: 'jordan',
-            memberName: 'Jordan',
-            role: 'Fullstack Engineer',
-            contribution: 'Built both the .NET 10 Web API backend and Next.js 16 frontend dashboard.'
           }
         ]
       },

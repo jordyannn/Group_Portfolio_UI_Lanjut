@@ -784,41 +784,6 @@ export const projects = [
     ],
   },
   {
-    id: 'lps-workflow-management',
-    index: '08',
-    title: 'LPS Workflow Management',
-    category: 'Enterprise Portal',
-    year: '2026',
-    featured: true,
-    accent: '#5cffc0',
-    summary:
-      'Institutional application lifecycle monitoring dashboard built with .NET 10 Web API, Entity Framework Core, MySQL 8.0, and Next.js 16.',
-    overview:
-      'Implemented an institutional workflow dashboard adhering to the LPS Corporate Operations Design System with OpenAPI/Swagger contracts and keyboard-navigable popovers.',
-    thumbnail: '/foto/jordan/lps-workflow.png',
-    techStack: ['.NET 10 Web API', 'EF Core', 'MySQL 8.0', 'Next.js 16', 'Tailwind CSS'],
-    liveUrl: 'https://github.com/jordyannn',
-    repoUrl: 'https://github.com/jordyannn',
-    outcomes: [
-      'RESTful .NET 10 Web API with full OpenAPI/Swagger documentation.',
-      'Custom keyboard-navigable UI popovers with auto-flip viewport detection.',
-    ],
-    gallery: [
-      {
-        caption: 'LPS Institutional Lifecycle Dashboard',
-        image: '/foto/jordan/lps-workflow.png',
-      },
-    ],
-    contributions: [
-      {
-        memberId: 'jordan',
-        memberName: 'Jordan',
-        role: 'Fullstack Engineer',
-        contribution: 'Built both the .NET 10 Web API backend and Next.js 16 frontend dashboard.',
-      },
-    ],
-  },
-  {
     id: 'kwu-brread',
     index: '09',
     title: 'KWU-BRREAD — 3D Bakery Platform',
