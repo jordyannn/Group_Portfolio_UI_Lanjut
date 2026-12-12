@@ -99,6 +99,63 @@ onMounted(async () => {
           </div>
         </div>
 
+        <section v-if="member.experiences?.length" class="assigned-section">
+          <div class="assigned-head">
+            <h2 class="assigned-heading">Work Experience</h2>
+            <span class="count-pill tabular-nums">{{ member.experiences.length }}</span>
+          </div>
+
+          <ol class="exp-list">
+            <li v-for="exp in member.experiences" :key="exp.id" class="exp-item">
+              <div class="exp-meta">
+                <span>{{ exp.type }}</span>
+                <span v-if="exp.period" class="tabular-nums">{{ exp.period }}</span>
+              </div>
+              <h3 class="exp-title">
+                {{ exp.position }}
+                <span class="exp-company">· {{ exp.company }}</span>
+              </h3>
+              <p class="exp-desc">{{ exp.description }}</p>
+              <ul v-if="exp.responsibilities?.length" class="exp-points">
+                <li v-for="point in exp.responsibilities" :key="point">{{ point }}</li>
+              </ul>
+              <div v-if="exp.skills?.length" class="skills-row">
+                <SkillBadge v-for="skill in exp.skills" :key="skill" :label="skill" />
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section v-if="member.certifications?.length" class="assigned-section">
+          <div class="assigned-head">
+            <h2 class="assigned-heading">Certifications &amp; Training</h2>
+            <span class="count-pill tabular-nums">{{ member.certifications.length }}</span>
+          </div>
+
+          <ul class="cert-list">
+            <li v-for="cert in member.certifications" :key="cert.id" class="cert-item">
+              <div class="cert-info">
+                <div class="exp-meta">
+                  <span>{{ cert.type }}</span>
+                  <span class="tabular-nums">{{ cert.date }}</span>
+                </div>
+                <h3 class="cert-title">{{ cert.title }}</h3>
+                <p class="cert-issuer">{{ cert.issuer }}</p>
+              </div>
+              <a
+                v-if="cert.url"
+                :href="cert.url"
+                target="_blank"
+                rel="noreferrer"
+                class="ext-link"
+              >
+                <span>View</span>
+                <ArrowUpRight :size="14" :stroke-width="1.6" />
+              </a>
+            </li>
+          </ul>
+        </section>
+
         <section class="assigned-section">
           <div class="assigned-head">
             <h2 class="assigned-heading">Assigned Projects</h2>
@@ -127,6 +184,7 @@ onMounted(async () => {
                 :src="entry.project.thumbnail"
                 :alt="entry.project.title"
                 class="assigned-thumb"
+                :class="{ 'is-color': entry.project.colorThumbnail }"
                 loading="lazy"
               />
               <div class="assigned-info">
@@ -321,6 +379,108 @@ onMounted(async () => {
   color: var(--ink-secondary);
 }
 
+.exp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 20px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.exp-item:last-child {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.exp-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.exp-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.exp-company {
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.exp-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.exp-points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cert-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.cert-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cert-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.cert-issuer {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 820px) {
+  .cert-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 .empty-note {
   font-size: 14px;
   color: var(--ink-muted);
@@ -350,6 +510,10 @@ onMounted(async () => {
   object-fit: cover;
   filter: grayscale(100%) contrast(1.08);
   background-color: var(--bg-subtle);
+}
+
+.assigned-thumb.is-color {
+  filter: none;
 }
 
 .assigned-info {
