@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-vue-next';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Code2, ExternalLink, Figma, FolderGit2 } from 'lucide-vue-next';
 
 import BaseCard from '../components/base/BaseCard.vue';
 import BaseButton from '../components/base/BaseButton.vue';
@@ -15,6 +15,10 @@ const { state, loadProjects } = usePortfolio();
 const project = computed(() => {
   return state.projects.find((p) => p.id === route.params.id) || null;
 });
+
+function isDesignCategory(category = '') {
+  return category.toLowerCase().includes('ui/ux') || category.toLowerCase().includes('design');
+}
 
 onMounted(async () => {
   if (state.status === 'idle') {
@@ -59,11 +63,18 @@ onMounted(async () => {
 
           <div class="case-visual">
             <img
+              v-if="project.thumbnail"
               :src="project.thumbnail"
               :alt="project.title"
               class="case-img"
               :class="{ 'is-color': project.colorThumbnail }"
             />
+            <div v-else class="case-placeholder" aria-hidden="true">
+              <Figma v-if="isDesignCategory(project.category)" :size="36" :stroke-width="1.4" />
+              <Code2 v-else :size="36" :stroke-width="1.4" />
+              <span class="case-placeholder-label">{{ project.title }}</span>
+              <span class="case-placeholder-sub">{{ project.category }}</span>
+            </div>
           </div>
 
           <section class="f-section">
@@ -140,7 +151,39 @@ onMounted(async () => {
               </div>
 
               <div class="pane-actions">
-                <BaseButton to="/contact" variant="primary" size="lg" block>
+                <BaseButton
+                  v-if="project.repoUrl"
+                  :href="project.repoUrl"
+                  variant="primary"
+                  size="lg"
+                  block
+                >
+                  <FolderGit2 :size="16" :stroke-width="1.6" />
+                  <span>Buka Repositori</span>
+                  <ExternalLink :size="15" :stroke-width="1.6" />
+                </BaseButton>
+                <BaseButton
+                  v-else-if="project.designUrl"
+                  :href="project.designUrl"
+                  variant="primary"
+                  size="lg"
+                  block
+                >
+                  <Figma :size="16" :stroke-width="1.6" />
+                  <span>Buka Desain Figma</span>
+                  <ExternalLink :size="15" :stroke-width="1.6" />
+                </BaseButton>
+                <BaseButton
+                  v-else-if="project.demoUrl"
+                  :href="project.demoUrl"
+                  variant="primary"
+                  size="lg"
+                  block
+                >
+                  <span>Buka Demo</span>
+                  <ExternalLink :size="15" :stroke-width="1.6" />
+                </BaseButton>
+                <BaseButton v-else to="/contact" variant="primary" size="lg" block>
                   <span>Start Similar Project</span>
                   <ArrowUpRight :size="16" :stroke-width="1.6" />
                 </BaseButton>
@@ -252,6 +295,33 @@ onMounted(async () => {
 
 .case-img.is-color {
   filter: none;
+}
+
+.case-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, var(--holo-beam-mid) 0%, transparent 72%),
+    var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.case-placeholder-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.case-placeholder-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
 }
 
 .f-section {

@@ -1,5 +1,6 @@
 import { computed, reactive } from 'vue';
 import { fetchTeamProjects } from '../services/api';
+import { safiraProfile, safiraProjects } from '../data/safiraData';
 
 const TEAM_MEMBERS = [
   {
@@ -177,22 +178,10 @@ const TEAM_MEMBERS = [
     github: '',
     linkedin: ''
   },
-  {
-    id: 'member-5',
-    name: 'To be added',
-    role: 'To be added',
-    isPending: true,
-    tilt: 3,
-    avatar: '',
-    skills: ['To be added'],
-    tools: [],
-    bio: 'Profil anggota tim akan segera ditambahkan.',
-    github: '',
-    linkedin: ''
-  }
+  safiraProfile
 ];
 
-const CATEGORIES = ['All', 'Web App', 'Design System', 'Data & API'];
+const CATEGORIES = ['All', 'Web App', 'UI/UX Design', 'Design System', 'Data & API'];
 
 const state = reactive({
   teamMembers: TEAM_MEMBERS,
@@ -212,7 +201,9 @@ export function usePortfolio() {
     const q = state.searchQuery.trim().toLowerCase();
     return state.projects.filter((project) => {
       const matchCategory =
-        state.selectedCategory === 'All' || project.category === state.selectedCategory;
+        state.selectedCategory === 'All' ||
+        project.category === state.selectedCategory ||
+        project.category.startsWith(state.selectedCategory);
       if (!matchCategory) return false;
       if (!q) return true;
 
@@ -247,7 +238,7 @@ export function usePortfolio() {
 
     try {
       const data = await fetchTeamProjects(mode);
-      state.projects = data;
+      state.projects = mode === 'normal' ? [...data, ...safiraProjects] : data;
       state.status = 'success';
     } catch (err) {
       state.projects = [];
