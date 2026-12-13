@@ -6,3 +6,17 @@ dist-ssr
 .env
 .env.*
 
+# Global AI & UI/Design Skills
+.gemini/
+.agent/
+.agents/
+.claude/
+.cursor/
+.taste-skill/
+anti-slop/
+.antislop/
+.impeccable/
+.impeccable*
+.getdesign/
+.stop-slop/
+

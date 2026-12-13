@@ -329,7 +329,6 @@ onUnmounted(() => {
   height: 64px;
   border-radius: 10px;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.08);
   background-color: var(--bg-subtle);
 }
 

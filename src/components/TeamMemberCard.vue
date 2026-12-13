@@ -198,9 +198,11 @@ onUnmounted(() => {
   transition: transform 0.55s var(--ease-editorial), filter 0.45s var(--ease-editorial);
 }
 
-.member-card:hover .portrait-img {
+.member-card:hover .portrait-img,
+.member-card:focus-visible .portrait-img,
+.member-card.is-selected .portrait-img {
   transform: scale(1.03);
-  filter: grayscale(0%) contrast(1.02) brightness(1);
+  filter: grayscale(0%) contrast(1) brightness(1);
 }
 
 .holo-rim {

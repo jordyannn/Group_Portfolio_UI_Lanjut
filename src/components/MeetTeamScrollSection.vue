@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { ArrowUpRight, Github, Linkedin, User } from 'lucide-vue-next';
 import SkillBadge from './SkillBadge.vue';
 
@@ -42,8 +42,12 @@ function jumpToMember(id, idx) {
 
 let observer = null;
 
-onMounted(() => {
+function setupObserver() {
   if (typeof IntersectionObserver === 'undefined') return;
+  if (observer) {
+    observer.disconnect();
+    observer = null;
+  }
 
   observer = new IntersectionObserver(
     (entries) => {
@@ -64,6 +68,24 @@ onMounted(() => {
 
   for (const el of chapterRefs.value) {
     if (el) observer.observe(el);
+  }
+}
+
+watch(
+  () => props.members.length,
+  async (len) => {
+    if (len > 0) {
+      chapterRefs.value = [];
+      activeIndex.value = 0;
+      await nextTick();
+      setupObserver();
+    }
+  }
+);
+
+onMounted(() => {
+  if (props.members.length > 0) {
+    setupObserver();
   }
 });
 
@@ -89,7 +111,7 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <div class="team-split">
+      <div v-if="members.length && activeMember" class="team-split">
         <!-- Left Sticky Stage (Desktop) -->
         <aside class="sticky-stage" aria-label="Active team member preview">
           <div class="stage-card">
@@ -309,7 +331,7 @@ onUnmounted(() => {
 
 .stage-img.is-active-color,
 .stage-card:hover .stage-img {
-  filter: grayscale(0%) contrast(1.02) brightness(1);
+  filter: grayscale(0%) contrast(1) brightness(1);
 }
 
 .stage-card:hover .stage-img {
@@ -434,7 +456,7 @@ onUnmounted(() => {
 .member-chapter.is-current .mobile-avatar,
 .member-chapter:hover .mobile-avatar,
 .mobile-avatar:hover {
-  filter: grayscale(0%) contrast(1.02);
+  filter: grayscale(0%) contrast(1);
 }
 
 .chapter-kicker {

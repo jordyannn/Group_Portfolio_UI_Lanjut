@@ -95,8 +95,7 @@ const emit = defineEmits(['inspect']);
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.08);
-  transition: transform 0.5s var(--ease-editorial), filter 0.5s var(--ease-editorial);
+  transition: transform 0.5s var(--ease-editorial);
 }
 
 .thumb-placeholder {
@@ -117,7 +116,6 @@ const emit = defineEmits(['inspect']);
 
 .project-card-root:hover .thumb-img {
   transform: scale(1.03);
-  filter: grayscale(60%) contrast(1.04);
 }
 
 .category-chip {
