@@ -58,7 +58,12 @@ onMounted(async () => {
           </header>
 
           <div class="case-visual">
-            <img :src="project.thumbnail" :alt="project.title" class="case-img" />
+            <img
+              :src="project.thumbnail"
+              :alt="project.title"
+              class="case-img"
+              :class="{ 'is-color': project.colorThumbnail }"
+            />
           </div>
 
           <section class="f-section">
@@ -243,6 +248,10 @@ onMounted(async () => {
   height: 100%;
   object-fit: cover;
   filter: grayscale(100%) contrast(1.06);
+}
+
+.case-img.is-color {
+  filter: none;
 }
 
 .f-section {
