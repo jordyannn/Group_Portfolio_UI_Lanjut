@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowUpRight, Clock } from 'lucide-vue-next';
+import { ArrowUpRight, Clock, Code2, Figma } from 'lucide-vue-next';
 import BaseCard from './base/BaseCard.vue';
 import BaseButton from './base/BaseButton.vue';
 import SkillBadge from './SkillBadge.vue';
@@ -24,8 +24,16 @@ const emit = defineEmits(['inspect']);
         class="thumb-img"
         loading="lazy"
       />
-      <div v-else class="thumb-placeholder" aria-hidden="true">
+      <div v-else-if="project.isPending" class="thumb-placeholder" aria-hidden="true">
         <Clock :size="24" :stroke-width="1.5" />
+      </div>
+      <div v-else class="thumb-placeholder thumb-active-placeholder" aria-hidden="true">
+        <Figma
+          v-if="project.category.toLowerCase().includes('ui/ux')"
+          :size="24"
+          :stroke-width="1.5"
+        />
+        <Code2 v-else :size="24" :stroke-width="1.5" />
       </div>
       <span class="category-chip">{{ project.category }}</span>
     </div>
@@ -98,6 +106,13 @@ const emit = defineEmits(['inspect']);
   align-items: center;
   justify-content: center;
   color: var(--ink-muted);
+}
+
+.thumb-active-placeholder {
+  background:
+    radial-gradient(circle at 50% 0%, var(--holo-beam-mid) 0%, transparent 75%),
+    var(--bg-subtle);
+  color: var(--ink-secondary);
 }
 
 .project-card-root:hover .thumb-img {

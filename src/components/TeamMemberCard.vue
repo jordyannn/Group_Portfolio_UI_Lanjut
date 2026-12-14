@@ -103,6 +103,7 @@ onUnmounted(() => {
         :src="member.avatar"
         :alt="`${member.name}, ${member.role}`"
         class="portrait-img"
+        :style="{ objectPosition: member.avatarPosition || 'center center' }"
         loading="lazy"
       />
       <div v-else class="portrait-placeholder" aria-hidden="true">

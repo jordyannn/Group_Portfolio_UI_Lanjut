@@ -99,7 +99,7 @@ onUnmounted(() => {
                   <span class="stage-counter tabular-nums">
                     {{ formatIndex(activeIndex) }} / {{ formatIndex(members.length - 1) }}
                   </span>
-                  <span class="stage-loc">Jakarta, ID</span>
+                  <span class="stage-loc">{{ activeMember.location || 'Jakarta, ID' }}</span>
                 </div>
 
                 <div class="stage-img-wrap">
@@ -108,6 +108,7 @@ onUnmounted(() => {
                     :src="activeMember.avatar"
                     :alt="`${activeMember.name}, ${activeMember.role}`"
                     class="stage-img is-active-color"
+                    :style="{ objectPosition: activeMember.avatarPosition || 'center center' }"
                   />
                   <div v-else class="stage-placeholder" aria-hidden="true">
                     <User :size="40" :stroke-width="1.3" />
@@ -153,6 +154,7 @@ onUnmounted(() => {
                 :src="member.avatar"
                 :alt="member.name"
                 class="mobile-avatar"
+                :style="{ objectPosition: member.avatarPosition || 'center center' }"
                 loading="lazy"
               />
               <div v-else class="mobile-avatar mobile-placeholder" aria-hidden="true">

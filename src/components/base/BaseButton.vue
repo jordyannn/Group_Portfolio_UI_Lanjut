@@ -18,6 +18,10 @@ defineProps({
     type: [String, Object],
     default: null
   },
+  href: {
+    type: String,
+    default: null
+  },
   block: {
     type: Boolean,
     default: false
@@ -32,8 +36,19 @@ const emit = defineEmits(['click']);
 </script>
 
 <template>
+  <a
+    v-if="href"
+    :href="href"
+    target="_blank"
+    rel="noreferrer"
+    class="base-btn"
+    :class="[`variant-${variant}`, `size-${size}`, { 'is-block': block }]"
+  >
+    <slot />
+  </a>
+
   <RouterLink
-    v-if="to"
+    v-else-if="to"
     :to="to"
     class="base-btn"
     :class="[`variant-${variant}`, `size-${size}`, { 'is-block': block }]"
