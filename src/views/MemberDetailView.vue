@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { ArrowLeft, ArrowUpRight, Github, Linkedin } from 'lucide-vue-next';
+import { ArrowLeft, ArrowUpRight, Clock, Github, Linkedin } from 'lucide-vue-next';
 
 import SkillBadge from '../components/SkillBadge.vue';
 import StateFeedback from '../components/StateFeedback.vue';
@@ -41,7 +41,18 @@ onMounted(async () => {
         <span>Back to Team</span>
       </RouterLink>
 
-      <div v-if="!member" class="not-found-box">
+      <StateFeedback
+        v-if="state.status === 'loading' || state.status === 'idle'"
+        type="loading"
+      />
+
+      <StateFeedback
+        v-else-if="state.status === 'error' && !member"
+        type="error"
+        :message="state.errorMessage"
+      />
+
+      <div v-else-if="!member" class="not-found-box">
         <h1 class="not-found-title">Member not found</h1>
         <p class="not-found-desc">Profil anggota tim yang diminta tidak ditemukan.</p>
         <RouterLink to="/#team" class="back-btn">Meet the Team</RouterLink>
@@ -181,12 +192,16 @@ onMounted(async () => {
               class="assigned-card"
             >
               <img
+                v-if="entry.project.thumbnail"
                 :src="entry.project.thumbnail"
                 :alt="entry.project.title"
                 class="assigned-thumb"
                 :class="{ 'is-color': entry.project.colorThumbnail }"
                 loading="lazy"
               />
+              <div v-else class="assigned-thumb assigned-thumb-empty" aria-hidden="true">
+                <Clock :size="18" :stroke-width="1.5" />
+              </div>
               <div class="assigned-info">
                 <div class="assigned-meta">
                   <span>{{ entry.project.category }}</span>
@@ -253,12 +268,10 @@ onMounted(async () => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.16) brightness(0.96);
-  transition: filter 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
+  transition: transform 0.45s var(--ease-editorial);
 }
 
 .portrait-frame:hover .portrait-img {
-  filter: grayscale(0%) contrast(1.02) brightness(1);
   transform: scale(1.02);
 }
 
@@ -508,12 +521,19 @@ onMounted(async () => {
   height: 76px;
   border-radius: var(--radius-inner);
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.08);
   background-color: var(--bg-subtle);
 }
 
 .assigned-thumb.is-color {
   filter: none;
+}
+
+.assigned-thumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-hairline);
 }
 
 .assigned-info {

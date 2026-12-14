@@ -1,237 +1,145 @@
 /**
- * Real HTTP GET integration with DummyJSON public REST API.
- * Maps external JSON payloads into structured Team Portfolio projects:
- * 1 active example project assigned to Nadya, and the rest marked as Project Title Pending.
+ * Live REST API integration with MockAPI.io (2 relational resources: users & Projects).
+ * Joins project contributions with user profiles via userId / memberSlug so both
+ * resources stay synchronized dynamically.
  */
 
-const API_ENDPOINT = 'https://dummyjson.com/products?limit=11';
+const DEFAULT_BASE_URL = 'https://6b1271e9346a7b14ea75052f.mockapi.io';
 
-const PRIMARY_PROJECT = {
-  title: 'Sistem Analisis Kebutuhan & Prototipe UI',
-  category: 'Design System',
-  year: '2026',
-  isPending: false,
-  techStack: ['Visual Paradigm', 'Figma', 'Draw.io', 'Python', 'Jira'],
-  summary:
-    'Pemetaan proses bisnis, perancangan arsitektur sistem enterprise, dan prototipe antarmuka pengguna untuk sistem manajemen terpadu.',
-  background:
-    'Tim membutuhkan dokumentasi alur bisnis, diagram arsitektur, dan prototipe antarmuka yang selaras sebelum memulai implementasi kode.',
-  objectives: [
-    'Menyusun model proses bisnis dan diagram UML yang jelas menggunakan Visual Paradigm dan Draw.io.',
-    'Menghasilkan prototipe UI interaktif di Figma beserta pelacakan backlog pekerjaan di Jira.'
-  ],
-  features: [
-    'Pemodelan BPMN dan Use Case Diagram untuk seluruh modul inti.',
-    'Perancangan arsitektur enterprise dan struktur alur data sistem.',
-    'Prototipe desain antarmuka responsif di Figma siap serah terima ke tim pengembang.'
-  ],
-  contributions: [
-    {
-      memberId: 'nadya',
-      memberName: 'Nadya Calystha Andini',
-      role: 'Business & System Analyst Enthusiast',
-      task: 'Menyusun analisis kebutuhan bisnis, memodelkan arsitektur enterprise di Visual Paradigm dan Draw.io, merancang prototipe UI di Figma, serta mengelola backlog di Jira.'
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_BASE_URL).replace(/\/$/, '');
+const USERS_ENDPOINT = (import.meta.env.VITE_USERS_ENDPOINT || 'users').replace(/^\//, '');
+const PROJECTS_ENDPOINT = (import.meta.env.VITE_PROJECTS_ENDPOINT || 'Projects').replace(/^\//, '');
+
+const DEFAULT_TILTS = [-3, -1.5, 0, 1.5, 3];
+
+function normalizeUser(raw, index) {
+  const slug = String(raw.slug || raw.id || `member-${index + 1}`).toLowerCase();
+  const isPending = Boolean(raw.isPending);
+
+  return {
+    id: slug,
+    apiId: String(raw.id ?? index + 1),
+    slug,
+    name: raw.name || 'To be added',
+    role: raw.role || 'To be added',
+    isPending,
+    tilt: typeof raw.tilt === 'number' ? raw.tilt : (DEFAULT_TILTS[index] ?? 0),
+    avatar: raw.avatar || '',
+    skills: Array.isArray(raw.skills) && raw.skills.length ? raw.skills : ['To be added'],
+    tools: Array.isArray(raw.tools) ? raw.tools : [],
+    bio: raw.bio || 'Profil anggota tim akan segera ditambahkan.',
+    github: raw.github || '',
+    linkedin: raw.linkedin || ''
+  };
+}
+
+function normalizeProject(raw, usersByApiId, usersBySlug) {
+  const rawContributions = Array.isArray(raw.contributions) ? raw.contributions : [];
+
+  const contributions = rawContributions
+    .map((contrib) => {
+      const byApiId = contrib.userId != null ? usersByApiId.get(String(contrib.userId)) : null;
+      const bySlug = contrib.memberSlug
+        ? usersBySlug.get(String(contrib.memberSlug).toLowerCase())
+        : contrib.memberId
+          ? usersBySlug.get(String(contrib.memberId).toLowerCase())
+          : null;
+      const matchedUser = byApiId || bySlug || null;
+
+      return {
+        userId: matchedUser ? matchedUser.apiId : String(contrib.userId || ''),
+        memberId: matchedUser
+          ? matchedUser.id
+          : String(contrib.memberSlug || contrib.memberId || '').toLowerCase(),
+        memberName: matchedUser ? matchedUser.name : contrib.memberName || 'Anggota Tim',
+        role: contrib.role || (matchedUser ? matchedUser.role : ''),
+        task: contrib.task || contrib.contribution || ''
+      };
+    })
+    .filter((c) => c.memberId);
+
+  const owner =
+    (raw.userId != null ? usersByApiId.get(String(raw.userId)) : null) ||
+    (raw.ownerSlug ? usersBySlug.get(String(raw.ownerSlug).toLowerCase()) : null) ||
+    null;
+
+  return {
+    id: `proj-${raw.id}`,
+    apiId: String(raw.id),
+    userId: owner ? owner.apiId : String(raw.userId || ''),
+    ownerSlug: owner ? owner.slug : String(raw.ownerSlug || '').toLowerCase(),
+    title: raw.title || 'Project Title Pending',
+    category: raw.category || 'Pending',
+    year: String(raw.year || '2026'),
+    isPending: Boolean(raw.isPending),
+    summary: raw.summary || 'Detail proyek akan segera ditambahkan setelah tahap perancangan selesai.',
+    background: raw.background || '',
+    objectives: Array.isArray(raw.objectives) ? raw.objectives : [],
+    features: Array.isArray(raw.features) ? raw.features : [],
+    techStack: Array.isArray(raw.techStack) && raw.techStack.length ? raw.techStack : ['To be added'],
+    thumbnail: raw.thumbnail || '',
+    contributions
+  };
+}
+
+async function fetchJsonWithFallback(primaryPath, fallbackPath = null) {
+  const response = await fetch(`${API_BASE_URL}/${primaryPath}`);
+  if (response.ok) {
+    return response.json();
+  }
+
+  if (response.status === 404 && fallbackPath && fallbackPath !== primaryPath) {
+    const fallbackResponse = await fetch(`${API_BASE_URL}/${fallbackPath}`);
+    if (fallbackResponse.ok) {
+      return fallbackResponse.json();
     }
-  ]
-};
+    throw new Error(`Permintaan API gagal dengan status ${fallbackResponse.status}.`);
+  }
+
+  throw new Error(`Permintaan API gagal dengan status ${response.status}.`);
+}
 
 /**
- * Fetches live data from DummyJSON and maps it to team project objects.
+ * Fetches live users and projects from MockAPI.io and joins their relations.
  * @param {'normal' | 'loading' | 'error' | 'empty'} simulateMode
  */
-export async function fetchTeamProjects(simulateMode = 'normal') {
+export async function fetchPortfolioData(simulateMode = 'normal') {
   if (simulateMode === 'loading') {
     await new Promise((resolve) => setTimeout(resolve, 1400));
-    return [];
+    return { teamMembers: [], projects: [] };
   }
 
   if (simulateMode === 'error') {
     await new Promise((resolve) => setTimeout(resolve, 450));
-    throw new Error('Gagal mengambil data dari endpoint DummyJSON (HTTP 503 Simulasi).');
+    throw new Error('Gagal mengambil data dari endpoint MockAPI (HTTP 503 Simulasi).');
   }
 
-  const response = await fetch(API_ENDPOINT);
+  const [rawUsers, rawProjects] = await Promise.all([
+    fetchJsonWithFallback(USERS_ENDPOINT, 'users'),
+    fetchJsonWithFallback(PROJECTS_ENDPOINT, 'projects')
+  ]);
 
-  if (!response.ok) {
-    throw new Error(`Permintaan API gagal dengan status ${response.status}.`);
-  }
-
-  const payload = await response.json();
+  const userItems = Array.isArray(rawUsers) ? rawUsers : [];
+  const teamMembers = userItems.map((u, idx) => normalizeUser(u, idx));
 
   if (simulateMode === 'empty') {
-    return [];
+    return { teamMembers, projects: [] };
   }
 
-  const items = Array.isArray(payload.products) ? payload.products : [];
+  const usersByApiId = new Map(teamMembers.map((u) => [u.apiId, u]));
+  const usersBySlug = new Map(teamMembers.map((u) => [u.slug, u]));
 
-  return items.map((item, index) => {
-    if (index === 0) {
-      return {
-        id: `proj-${item.id}`,
-        apiId: item.id,
-        title: PRIMARY_PROJECT.title,
-        category: PRIMARY_PROJECT.category,
-        year: PRIMARY_PROJECT.year,
-        isPending: false,
-        summary: PRIMARY_PROJECT.summary,
-        background: PRIMARY_PROJECT.background,
-        objectives: PRIMARY_PROJECT.objectives,
-        features: PRIMARY_PROJECT.features,
-        techStack: PRIMARY_PROJECT.techStack,
-        thumbnail: item.thumbnail || (item.images && item.images[0]) || '',
-        contributions: PRIMARY_PROJECT.contributions
-      };
-    }
+  const projectItems = Array.isArray(rawProjects) ? rawProjects : [];
+  const projects = projectItems.map((p) => normalizeProject(p, usersByApiId, usersBySlug));
 
-    const MARTHA_PROJECTS = [
-      {
-        title: 'Retail Sales Business Intelligence Dashboard',
-        category: 'Data & API',
-        year: '2025',
-        techStack: ['MySQL', 'Pentaho Data Integration', 'Python', 'Streamlit'],
-        summary:
-          'End-to-end retail sales BI: star-schema data warehouse, ETL pipeline, data mining, and an interactive Streamlit KPI dashboard.',
-        background:
-          'Retail transaction data only becomes useful for decisions once it is cleaned, modeled, and measured. The team built a data warehouse from a Kaggle retail dataset enriched with store-location data to track sales, customer, and branch performance.',
-        objectives: [
-          'Define KPIs using a Balanced Scorecard (Financial & Customer perspectives).',
-          'Model a star schema in MySQL and load it through an ETL pipeline in Pentaho.',
-          'Visualize KPIs in an interactive Streamlit dashboard.'
-        ],
-        features: [
-          'KPI cards: total revenue, transactions, average order value, top category.',
-          'Gender × product category, age-group, and city sales contribution charts.',
-          'Sales trend over time, plus K-Means customer segmentation and sales forecasting.'
-        ],
-        thumbnail: '/foto/martha/projects/retail-bi-dashboard.webp',
-        colorThumbnail: true,
-        contributions: [
-          {
-            memberId: 'martha',
-            memberName: 'Arvia Marthina Keliduan',
-            role: 'KPI & Dashboard Visualization · Academic Project (TUBES DWBI)',
-            task: 'Defined the KPIs and built the KPI visualizations for the Streamlit dashboard.'
-          }
-        ]
-      },
-      {
-        title: 'Market Research & Industry Analysis',
-        category: 'Data & API',
-        year: '2025',
-        techStack: ['Microsoft Excel', 'Microsoft PowerPoint', 'Desk Research', 'Expert Interviews'],
-        summary:
-          'Multi-industry market research at Central Insight: market sizing, competitor analysis, and key player profiling for client reports.',
-        background:
-          'Clients needed a clear picture of their markets before making business decisions, from digital services such as ride-hailing, delivery, P2P lending, and crypto to music streaming platforms.',
-        objectives: [
-          'Size markets and compare competitors with secondary data.',
-          'Profile key players through desk research and interviews.',
-          'Turn findings into clear, presentation-ready client insights.'
-        ],
-        features: [
-          'Global music streaming platform analysis with subscriber trends and CAGR comparison.',
-          'Key player profiles covering products, users, target market, and market share.',
-          'Interview recruitment tracking across 9 categories and 20+ industry players.'
-        ],
-        thumbnail: '/foto/martha/projects/central-insight-research.webp',
-        colorThumbnail: true,
-        contributions: [
-          {
-            memberId: 'martha',
-            memberName: 'Arvia Marthina Keliduan',
-            role: 'Business Analyst Intern · Central Insight',
-            task: 'Conducted market research, market sizing, and key player profiling, and prepared analysis slides for client reports.'
-          }
-        ]
-      },
-      {
-        title: 'Inditrans Company Website',
-        category: 'Web App',
-        year: '2026',
-        techStack: ['WordPress', 'Elementor Pro', 'Envato Elements', 'SEO'],
-        summary:
-          'Company website for PT. Inditrans Satu Nusantara, a nationwide logistics and cargo company, built and maintained on WordPress and Elementor Pro.',
-        background:
-          'Inditrans relies on its website to present logistics services, shipping routes, and company updates, and to bring in customers searching for inter-island shipping.',
-        objectives: [
-          'Build and customize the main company pages.',
-          'Keep layouts and visual components consistent across the site.',
-          'Improve search visibility for key shipping-route keywords.'
-        ],
-        features: [
-          'Home, About Us, Our Services, and Inditrans Media (news) pages.',
-          'Layout and visual component customization with Elementor Pro.',
-          'On-page SEO for shipping routes such as Jakarta–Mataram, Kupang, Denpasar, and Flores.'
-        ],
-        thumbnail: '/foto/martha/projects/inditrans-website.webp',
-        colorThumbnail: true,
-        contributions: [
-          {
-            memberId: 'martha',
-            memberName: 'Arvia Marthina Keliduan',
-            role: 'Web Developer Intern',
-            task: 'Developed and customized the Home, About Us, Services, and News pages, and supported SEO for shipping-route keywords.'
-          }
-        ]
-      },
-      {
-        title: 'Estima Company Profile',
-        category: 'Web App',
-        year: '2025',
-        techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-        summary:
-          'Corporate profile website for PT Estima Reka Sakti, an industrial insulation, scaffolding, and plant maintenance contractor, built with GokilTech.',
-        background:
-          'Estima needed a corporate presence that showcases its large-scale construction projects and engineering services to support credibility and strategic partnerships.',
-        objectives: [
-          'Present engineering services and project portfolio clearly.',
-          'Strengthen credibility with industrial clients and partners.'
-        ],
-        features: [
-          'Service pages: insulation, industrial scaffolding, plant maintenance.',
-          'Project portfolio and company values.',
-          'Contact and request-a-quote form.'
-        ],
-        thumbnail: '/foto/martha/projects/estima-company-profile.webp',
-        colorThumbnail: true,
-        contributions: [
-          {
-            memberId: 'martha',
-            memberName: 'Arvia Marthina Keliduan',
-            role: 'System Engineer · GokilTech',
-            task: 'Contributed as System Engineer on the website build and handled client communication with PT Estima Reka Sakti.'
-          }
-        ]
-      }
-    ];
+  return { teamMembers, projects };
+}
 
-    // Slot 1–2 dipakai Jordan, Martha mulai dari slot 3.
-    const MARTHA_START = 3;
-
-    if (index >= MARTHA_START && index < MARTHA_START + MARTHA_PROJECTS.length) {
-      const mp = MARTHA_PROJECTS[index - MARTHA_START];
-      return {
-        id: `proj-${item.id}`,
-        apiId: item.id,
-        ...mp,
-        isPending: false
-      };
-    }
-
-    return {
-      id: `proj-${item.id}`,
-      apiId: item.id,
-      title: 'Project Title Pending',
-      category: 'Pending',
-      year: '2026',
-      isPending: true,
-      summary: 'Detail proyek akan segera ditambahkan setelah tahap perancangan selesai.',
-      background: '',
-      objectives: [],
-      features: [],
-      techStack: ['To be added'],
-      thumbnail: '',
-      contributions: []
-    };
-  });
+/**
+ * Backward-compatible helper returning only the mapped project list.
+ * @param {'normal' | 'loading' | 'error' | 'empty'} simulateMode
+ */
+export async function fetchTeamProjects(simulateMode = 'normal') {
+  const { projects } = await fetchPortfolioData(simulateMode);
+  return projects;
 }
