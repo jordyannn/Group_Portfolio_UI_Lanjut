@@ -1,60 +1,57 @@
 <script setup>
-import { nextTick, onMounted, watch } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-vue-next';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
 import BaseCard from '../components/base/BaseCard.vue';
 import BaseButton from '../components/base/BaseButton.vue';
 import TeamMemberCard from '../components/TeamMemberCard.vue';
-import MeetTeamScrollSection from '../components/MeetTeamScrollSection.vue';
-import SearchBar from '../components/features/SearchBar.vue';
-import CategoryFilter from '../components/features/CategoryFilter.vue';
-import ProjectGrid from '../components/features/ProjectGrid.vue';
 import { usePortfolio } from '../stores/usePortfolio';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const router = useRouter();
-const {
-  state,
-  filteredProjects,
-  loadProjects,
-  setCategory,
-  resetFilters
-} = usePortfolio();
+const { state, loadProjects } = usePortfolio();
+
+const heroTrackRef = ref(null);
+const activeHeroIndex = ref(0);
 
 function goToMember(memberOrId) {
   const id = typeof memberOrId === 'string' ? memberOrId : memberOrId.id;
   router.push(`/team/${id}`);
 }
 
-function goToProject(project) {
-  router.push(`/projects/${project.id}`);
+function handleTrackScroll() {
+  const el = heroTrackRef.value;
+  if (!el) return;
+  const slideWidth = el.clientWidth;
+  if (!slideWidth) return;
+  const idx = Math.round(el.scrollLeft / (slideWidth + 16));
+  activeHeroIndex.value = Math.max(0, Math.min(state.teamMembers.length - 1, idx));
 }
 
-watch(
-  () => [state.status, filteredProjects.value.length],
-  async ([status]) => {
-    if (status === 'success' && filteredProjects.value.length > 0) {
-      await nextTick();
-      gsap.fromTo(
-        '.project-reveal',
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform'
-        }
-      );
-      ScrollTrigger.refresh();
-    }
+function scrollToHeroSlide(index) {
+  const el = heroTrackRef.value;
+  const total = state.teamMembers.length;
+  if (!el || total === 0) return;
+  const targetIdx = Math.max(0, Math.min(total - 1, index));
+  activeHeroIndex.value = targetIdx;
+  const slot = el.children[targetIdx];
+  if (slot) {
+    el.scrollTo({ left: slot.offsetLeft, behavior: 'smooth' });
   }
-);
+}
+
+function prevHeroSlide() {
+  if (activeHeroIndex.value > 0) {
+    scrollToHeroSlide(activeHeroIndex.value - 1);
+  }
+}
+
+function nextHeroSlide() {
+  if (activeHeroIndex.value < state.teamMembers.length - 1) {
+    scrollToHeroSlide(activeHeroIndex.value + 1);
+  }
+}
 
 onMounted(async () => {
   gsap.from('.hero-reveal', {
@@ -99,71 +96,67 @@ onMounted(async () => {
               <ArrowUpRight :size="16" :stroke-width="1.6" />
             </BaseButton>
             <BaseButton to="/projects" variant="outline" size="lg">
-              <span>Explore Works</span>
+              <span>Explore Projects</span>
             </BaseButton>
           </div>
         </div>
 
-        <div class="hero-cards-grid">
+        <div class="hero-cards-wrap">
           <div
-            v-for="member in state.teamMembers"
-            :key="member.id"
-            class="hero-card-slot hero-reveal"
+            ref="heroTrackRef"
+            class="hero-cards-grid"
+            @scroll.passive="handleTrackScroll"
           >
-            <TeamMemberCard :member="member" @select="goToMember" />
+            <div
+              v-for="member in state.teamMembers"
+              :key="member.id"
+              class="hero-card-slot hero-reveal"
+            >
+              <TeamMemberCard :member="member" @select="goToMember" />
+            </div>
+          </div>
+
+          <!-- Mobile Carousel Arrows & Bullets Indicator -->
+          <div class="mobile-carousel-controls" aria-label="Team cards carousel controls">
+            <button
+              type="button"
+              class="carousel-arrow-btn"
+              :disabled="activeHeroIndex === 0"
+              aria-label="Previous team member"
+              @click="prevHeroSlide"
+            >
+              <ChevronLeft :size="18" :stroke-width="1.6" />
+            </button>
+
+            <div class="carousel-dots" role="tablist" aria-label="Team card slides">
+              <button
+                v-for="(member, idx) in state.teamMembers"
+                :key="member.id"
+                type="button"
+                role="tab"
+                class="carousel-dot"
+                :class="{ 'is-active': idx === activeHeroIndex }"
+                :aria-selected="idx === activeHeroIndex"
+                :aria-label="`Go to slide ${idx + 1}`"
+                @click="scrollToHeroSlide(idx)"
+              ></button>
+            </div>
+
+            <button
+              type="button"
+              class="carousel-arrow-btn"
+              :disabled="activeHeroIndex === state.teamMembers.length - 1"
+              aria-label="Next team member"
+              @click="nextHeroSlide"
+            >
+              <ChevronRight :size="18" :stroke-width="1.6" />
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Selected Projects Section -->
-    <section id="projects" class="section-block">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-eyebrow">Selected Projects</p>
-            <h2 class="section-title">Studi kasus & proyek tim</h2>
-          </div>
-          <div class="header-right">
-            <p class="section-lead">
-              Kumpulan proyek web, sistem desain, dan integrasi API yang dikerjakan bersama oleh
-              tim Group 4.
-            </p>
-            <RouterLink to="/projects" class="all-link">
-              <span>All Projects</span>
-              <ArrowUpRight :size="15" :stroke-width="1.6" />
-            </RouterLink>
-          </div>
-        </div>
-
-        <div class="controls-bar">
-          <CategoryFilter
-            :categories="state.categories"
-            :selected-category="state.selectedCategory"
-            @select="setCategory"
-          />
-
-          <SearchBar v-model="state.searchQuery" />
-        </div>
-
-        <ProjectGrid
-          :projects="filteredProjects"
-          :status="state.status"
-          :error-message="state.errorMessage"
-          animate-items
-          @inspect="goToProject"
-          @reset="resetFilters"
-        />
-      </div>
-    </section>
-
-    <!-- 3. Meet the Team (Sticky Scrollytelling) -->
-    <MeetTeamScrollSection
-      :members="state.teamMembers"
-      @select-member="goToMember"
-    />
-
-    <!-- 4. Contact CTA Section -->
+    <!-- 2. Contact Us CTA Section -->
     <section class="section-block contact-cta-section">
       <div class="container">
         <BaseCard padding="lg">
@@ -261,6 +254,13 @@ onMounted(async () => {
   max-width: 58ch;
 }
 
+.hero-cards-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .hero-cards-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -276,33 +276,54 @@ onMounted(async () => {
   justify-content: center;
 }
 
-.section-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 40px;
+.mobile-carousel-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
 }
 
-.header-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.all-link {
+.carousel-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-primary);
+  justify-content: center;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s, opacity 0.2s;
 }
 
-.all-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.carousel-arrow-btn:hover:not(:disabled) {
+  border-color: var(--ink-primary);
+  background-color: var(--ink-primary);
+  color: var(--bg-surface);
+}
+
+.carousel-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+  transition: width 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial);
+}
+
+.carousel-dot.is-active {
+  width: 24px;
+  background-color: var(--ink-primary);
 }
 
 .section-eyebrow {
@@ -327,15 +348,6 @@ onMounted(async () => {
   max-width: 46ch;
 }
 
-.controls-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 28px;
-}
-
 .cta-box {
   display: flex;
   align-items: center;
@@ -355,7 +367,6 @@ onMounted(async () => {
 }
 
 @media (max-width: 960px) {
-  .section-header,
   .cta-box {
     flex-direction: column;
     align-items: flex-start;
@@ -372,7 +383,7 @@ onMounted(async () => {
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     gap: 16px;
-    padding-block: 12px 20px;
+    padding-block: 12px 8px;
     padding-inline: 0;
     margin-inline: 0;
     scrollbar-width: none;
@@ -387,6 +398,10 @@ onMounted(async () => {
     max-width: 100%;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+  }
+
+  .mobile-carousel-controls {
+    display: flex;
   }
 }
 </style>

@@ -36,7 +36,7 @@ onMounted(async () => {
 <template>
   <section class="page-section">
     <div class="container member-container">
-      <RouterLink to="/#team" class="back-link">
+      <RouterLink to="/team" class="back-link">
         <ArrowLeft :size="15" :stroke-width="1.6" />
         <span>Back to Team</span>
       </RouterLink>
@@ -55,7 +55,7 @@ onMounted(async () => {
       <div v-else-if="!member" class="not-found-box">
         <h1 class="not-found-title">Member not found</h1>
         <p class="not-found-desc">Profil anggota tim yang diminta tidak ditemukan.</p>
-        <RouterLink to="/#team" class="back-btn">Meet the Team</RouterLink>
+        <RouterLink to="/team" class="back-btn">Meet the Team</RouterLink>
       </div>
 
       <template v-else>

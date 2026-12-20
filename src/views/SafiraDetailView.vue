@@ -48,7 +48,7 @@ onMounted(async () => {
 <template>
   <section class="page-section">
     <div class="container member-container">
-      <RouterLink to="/#team" class="back-link">
+      <RouterLink to="/team" class="back-link">
         <ArrowLeft :size="15" :stroke-width="1.6" />
         <span>Back to Team</span>
       </RouterLink>

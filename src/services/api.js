@@ -143,3 +143,42 @@ export async function fetchTeamProjects(simulateMode = 'normal') {
   const { projects } = await fetchPortfolioData(simulateMode);
   return projects;
 }
+
+async function requestWithFallback(method, pathSuffix, body = null) {
+  const options = {
+    method,
+    headers: { 'Content-Type': 'application/json' }
+  };
+  if (body !== null) {
+    options.body = JSON.stringify(body);
+  }
+
+  const primaryUrl = `${API_BASE_URL}/${PROJECTS_ENDPOINT}${pathSuffix}`;
+  const response = await fetch(primaryUrl, options);
+  if (response.ok) {
+    return response.json();
+  }
+
+  if (response.status === 404 && PROJECTS_ENDPOINT !== 'projects') {
+    const fallbackUrl = `${API_BASE_URL}/projects${pathSuffix}`;
+    const fallbackResponse = await fetch(fallbackUrl, options);
+    if (fallbackResponse.ok) {
+      return fallbackResponse.json();
+    }
+    throw new Error(`Permintaan ${method} gagal dengan status ${fallbackResponse.status}.`);
+  }
+
+  throw new Error(`Permintaan ${method} gagal dengan status ${response.status}.`);
+}
+
+export async function createProject(payload) {
+  return requestWithFallback('POST', '', payload);
+}
+
+export async function updateProject(apiId, payload) {
+  return requestWithFallback('PUT', `/${encodeURIComponent(apiId)}`, payload);
+}
+
+export async function deleteProject(apiId) {
+  return requestWithFallback('DELETE', `/${encodeURIComponent(apiId)}`);
+}

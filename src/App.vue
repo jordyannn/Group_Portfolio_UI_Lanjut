@@ -108,32 +108,7 @@ onUnmounted(() => {
     <footer v-if="!route.meta.hideChrome" class="site-footer">
       <div class="container footer-inner">
         <span>Group 4. Jakarta, Indonesia.</span>
-
-        <div class="footer-right">
-          <span class="tabular-nums">2026</span>
-          <RouterLink
-            to="/tower"
-            class="tower-easter-btn"
-            aria-label="Play Tower Stack mini-game"
-            title="Tower Stack"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect x="3" y="2" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.4" />
-              <rect x="5" y="4.2" width="2" height="2" fill="currentColor" />
-              <rect x="9" y="4.2" width="2" height="2" fill="currentColor" />
-              <rect x="5" y="7.8" width="2" height="2" fill="currentColor" />
-              <rect x="9" y="7.8" width="2" height="2" fill="currentColor" />
-              <path d="M7 14V11.5H9V14" stroke="currentColor" stroke-width="1.3" />
-            </svg>
-          </RouterLink>
-        </div>
+        <span class="tabular-nums">2026</span>
       </div>
     </footer>
   </div>
@@ -151,30 +126,5 @@ onUnmounted(() => {
   justify-content: space-between;
   font-size: 13px;
   color: var(--ink-muted);
-}
-
-.footer-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.tower-easter-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-primary);
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
-}
-
-.tower-easter-btn:hover {
-  border-color: var(--ink-primary);
-  background-color: var(--ink-primary);
-  color: var(--bg-surface);
 }
 </style>

@@ -1,5 +1,10 @@
 import { computed, reactive } from 'vue';
-import { fetchPortfolioData } from '../services/api';
+import {
+  fetchPortfolioData,
+  createProject as apiCreateProject,
+  updateProject as apiUpdateProject,
+  deleteProject as apiDeleteProject
+} from '../services/api';
 
 const CATEGORIES = ['All', 'Web App', 'Design System', 'Data & API'];
 
@@ -69,6 +74,24 @@ export function usePortfolio() {
     }
   }
 
+  async function addProject(payload) {
+    const created = await apiCreateProject(payload);
+    await loadProjects('normal');
+    return created;
+  }
+
+  async function editProject(apiId, payload) {
+    const updated = await apiUpdateProject(apiId, payload);
+    await loadProjects('normal');
+    return updated;
+  }
+
+  async function removeProject(apiId) {
+    const removed = await apiDeleteProject(apiId);
+    await loadProjects('normal');
+    return removed;
+  }
+
   function setCategory(category) {
     state.selectedCategory = category;
   }
@@ -107,6 +130,9 @@ export function usePortfolio() {
     filteredProjects,
     activeMemberProjects,
     loadProjects,
+    addProject,
+    editProject,
+    removeProject,
     setCategory,
     resetFilters,
     openMemberProjects,
