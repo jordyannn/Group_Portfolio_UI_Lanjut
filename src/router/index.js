@@ -5,17 +5,18 @@ import ProjectDetailView from '../views/ProjectDetailView.vue';
 import MemberDetailView from '../views/MemberDetailView.vue';
 import SafiraDetailView from '../views/SafiraDetailView.vue';
 import ContactView from '../views/ContactView.vue';
-import TowerStackView from '../components/TowerStackView.vue';
+import TeamsView from '../views/TeamsView.vue';
 
 const routes = [
   { path: '/', name: 'home', component: HomeView },
   { path: '/projects', name: 'projects', component: ProjectsView },
   { path: '/projects/:id', name: 'project-detail', component: ProjectDetailView },
+  { path: '/team', name: 'teams', component: TeamsView },
+  { path: '/teams', redirect: '/team' },
   { path: '/team/safira', name: 'safira-detail', component: SafiraDetailView },
   { path: '/safira', redirect: '/team/safira' },
   { path: '/team/:id', name: 'member-detail', component: MemberDetailView },
   { path: '/contact', name: 'contact', component: ContactView },
-  { path: '/tower', name: 'tower', component: TowerStackView, meta: { hideChrome: true } },
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ];
 

@@ -1,18 +1,23 @@
 <script setup>
-import { onMounted } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { ArrowLeft } from 'lucide-vue-next';
+import { ArrowLeft, SlidersHorizontal } from 'lucide-vue-next';
 
 import SearchBar from '../components/features/SearchBar.vue';
 import CategoryFilter from '../components/features/CategoryFilter.vue';
 import ProjectGrid from '../components/features/ProjectGrid.vue';
+import ProjectCrudModal from '../components/features/ProjectCrudModal.vue';
 import { usePortfolio } from '../stores/usePortfolio';
 
 const router = useRouter();
+const crudModalOpen = ref(false);
 const {
   state,
   filteredProjects,
   loadProjects,
+  addProject,
+  editProject,
+  removeProject,
   setCategory,
   resetFilters
 } = usePortfolio();
@@ -64,7 +69,29 @@ onMounted(async () => {
         @inspect="goToProject"
         @reset="resetFilters"
       />
+
+      <div class="crud-trigger-row">
+        <button
+          type="button"
+          class="crud-trigger-btn"
+          aria-label="Manage projects"
+          title="Manage"
+          @click="crudModalOpen = true"
+        >
+          <SlidersHorizontal :size="12" :stroke-width="1.6" />
+        </button>
+      </div>
     </div>
+
+    <ProjectCrudModal
+      v-if="crudModalOpen"
+      :projects="state.projects"
+      :members="state.teamMembers"
+      :on-create="addProject"
+      :on-update="editProject"
+      :on-delete="removeProject"
+      @close="crudModalOpen = false"
+    />
   </section>
 </template>
 
@@ -123,6 +150,33 @@ onMounted(async () => {
   flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 28px;
+}
+
+.crud-trigger-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.crud-trigger-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-subtle);
+  background-color: transparent;
+  border: 1px solid transparent;
+  opacity: 0.45;
+  transition: opacity 0.2s, border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.crud-trigger-btn:hover {
+  opacity: 1;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border-color: var(--border-hairline);
 }
 
 @media (max-width: 960px) {

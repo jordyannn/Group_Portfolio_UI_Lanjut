@@ -10,13 +10,12 @@ const mobileMenuOpen = ref(false);
 const navItems = [
   { label: 'Home', to: '/' },
   { label: 'Projects', to: '/projects' },
-  { label: 'Team', to: '/#team' },
+  { label: 'Team', to: '/team' },
   { label: 'Contact', to: '/contact' }
 ];
 
 function isActive(to) {
-  if (to === '/') return route.path === '/' && !route.hash;
-  if (to === '/#team') return route.path === '/' && route.hash === '#team';
+  if (to === '/') return route.path === '/';
   return route.path.startsWith(to);
 }
 
