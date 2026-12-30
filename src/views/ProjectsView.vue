@@ -7,10 +7,15 @@ import SearchBar from '../components/features/SearchBar.vue';
 import CategoryFilter from '../components/features/CategoryFilter.vue';
 import ProjectGrid from '../components/features/ProjectGrid.vue';
 import ProjectCrudModal from '../components/features/ProjectCrudModal.vue';
+import ManagePinModal from '../components/features/ManagePinModal.vue';
 import { usePortfolio } from '../stores/usePortfolio';
+import { useManagePin } from '../stores/useManagePin';
 
 const router = useRouter();
 const crudModalOpen = ref(false);
+const pinModalOpen = ref(false);
+
+const { unlock } = useManagePin();
 const {
   state,
   filteredProjects,
@@ -21,6 +26,15 @@ const {
   setCategory,
   resetFilters
 } = usePortfolio();
+
+function openManage() {
+  pinModalOpen.value = true;
+}
+
+function handleUnlocked() {
+  pinModalOpen.value = false;
+  crudModalOpen.value = true;
+}
 
 function goToProject(project) {
   router.push(`/projects/${project.id}`);
@@ -45,11 +59,22 @@ onMounted(async () => {
         <div>
           <p class="eyebrow">Selected Projects</p>
           <h1 class="page-title">Katalog Proyek Group 4</h1>
+          <p class="page-lead">
+            Telusuri studi kasus tim berdasarkan kategori, kata kunci, atau kelola data proyek
+            melalui panel admin.
+          </p>
         </div>
-        <p class="page-lead">
-          Telusuri studi kasus tim berdasarkan kategori, kata kunci, atau uji kondisi pengambilan
-          data dari endpoint API.
-        </p>
+
+        <div class="manage-top-actions">
+          <button
+            type="button"
+            class="manage-primary-btn"
+            @click="openManage"
+          >
+            <SlidersHorizontal :size="20" :stroke-width="1.8" />
+            <span>Manage Projects</span>
+          </button>
+        </div>
       </div>
 
       <div class="controls-bar">
@@ -69,19 +94,14 @@ onMounted(async () => {
         @inspect="goToProject"
         @reset="resetFilters"
       />
-
-      <div class="crud-trigger-row">
-        <button
-          type="button"
-          class="crud-trigger-btn"
-          aria-label="Manage projects"
-          title="Manage"
-          @click="crudModalOpen = true"
-        >
-          <SlidersHorizontal :size="12" :stroke-width="1.6" />
-        </button>
-      </div>
     </div>
+
+    <ManagePinModal
+      v-if="pinModalOpen"
+      :on-verify="unlock"
+      @close="pinModalOpen = false"
+      @unlocked="handleUnlocked"
+    />
 
     <ProjectCrudModal
       v-if="crudModalOpen"
@@ -137,10 +157,11 @@ onMounted(async () => {
 }
 
 .page-lead {
+  margin-top: 12px;
   font-size: 15px;
   line-height: 1.6;
   color: var(--ink-secondary);
-  max-width: 46ch;
+  max-width: 52ch;
 }
 
 .controls-bar {
@@ -152,37 +173,52 @@ onMounted(async () => {
   margin-bottom: 28px;
 }
 
-.crud-trigger-row {
+.manage-top-actions {
   display: flex;
-  justify-content: flex-end;
-  margin-top: 24px;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
-.crud-trigger-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+.manage-primary-btn {
+  height: 56px;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ink-primary);
+  background-color: var(--ink-primary);
+  color: var(--bg-surface);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-subtle);
-  background-color: transparent;
-  border: 1px solid transparent;
-  opacity: 0.45;
-  transition: opacity 0.2s, border-color 0.2s, color 0.2s, background-color 0.2s;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-focal);
+  transition: opacity 0.2s var(--ease-editorial), transform 0.2s var(--ease-editorial);
 }
 
-.crud-trigger-btn:hover {
-  opacity: 1;
-  color: var(--ink-primary);
-  background-color: var(--bg-surface);
-  border-color: var(--border-hairline);
+.manage-primary-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 960px) {
   .page-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .manage-top-actions {
+    width: 100%;
+  }
+
+  .manage-primary-btn {
+    width: 100%;
+    min-width: 200px;
   }
 }
 </style>

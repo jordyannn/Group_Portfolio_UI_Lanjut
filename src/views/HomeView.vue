@@ -78,25 +78,25 @@ onMounted(async () => {
           <div class="hero-top">
             <div class="status-badge hero-reveal">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Jakarta, ID · Open for Collaboration</span>
+              <span>Jakarta, Indonesia</span>
             </div>
 
             <h1 class="hero-title hero-reveal">Group 4</h1>
 
             <p class="hero-desc hero-reveal">
-              Lima pengembang dan perancang antarmuka yang membangun aplikasi web cepat,
-              terstruktur, dan mudah dirawat. Klik salah satu kartu anggota untuk membuka halaman
-              profil dan proyek yang ditangani.
+              Tim kecil berisi lima orang yang mengerjakan desain antarmuka dan pengembangan web.
+              Pilih kartu anggota di bawah untuk melihat profil dan proyek yang masing-masing
+              kerjakan.
             </p>
           </div>
 
           <div class="hero-cta-group hero-reveal">
             <BaseButton to="/contact" variant="primary" size="lg">
-              <span>Start a Project</span>
+              <span>Hubungi kami</span>
               <ArrowUpRight :size="16" :stroke-width="1.6" />
             </BaseButton>
             <BaseButton to="/projects" variant="outline" size="lg">
-              <span>Explore Projects</span>
+              <span>Lihat proyek</span>
             </BaseButton>
           </div>
         </div>
@@ -162,15 +162,15 @@ onMounted(async () => {
         <BaseCard padding="lg">
           <div class="cta-box">
             <div>
-              <p class="section-eyebrow">Contact</p>
-              <h2 class="section-title">Diskusikan proyek atau kolaborasi tim</h2>
+              <p class="section-eyebrow">Kontak</p>
+              <h2 class="section-title">Punya proyek atau mau ngobrol bareng?</h2>
               <p class="section-lead cta-lead">
-                Kirim pesan langsung melalui formulir kontak atau salin surel tim kami.
+                Kirim pesan lewat halaman kontak atau langsung email tim kami.
               </p>
             </div>
 
             <BaseButton to="/contact" variant="primary" size="lg">
-              <span>Contact Us</span>
+              <span>Kirim pesan</span>
               <ArrowUpRight :size="16" :stroke-width="1.6" />
             </BaseButton>
           </div>

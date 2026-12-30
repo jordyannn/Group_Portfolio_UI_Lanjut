@@ -20,3 +20,5 @@ anti-slop/
 .getdesign/
 .stop-slop/
 
+.vercel
+.env*

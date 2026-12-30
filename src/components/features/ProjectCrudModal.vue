@@ -229,7 +229,7 @@ onUnmounted(() => {
       <header class="modal-header">
         <div>
           <h2 class="modal-title">Manage Projects</h2>
-          <p class="modal-sub">Create, update, atau hapus data proyek di MockAPI.</p>
+          <p class="modal-sub">Create, update, atau hapus data proyek langsung di MockAPI.</p>
         </div>
         <button
           type="button"
@@ -237,7 +237,7 @@ onUnmounted(() => {
           aria-label="Close modal"
           @click="emit('close')"
         >
-          <X :size="18" :stroke-width="1.6" />
+          <X :size="20" :stroke-width="1.6" />
         </button>
       </header>
 
@@ -252,7 +252,7 @@ onUnmounted(() => {
             :aria-selected="mode === 'create'"
             @click="mode = 'create'"
           >
-            <Plus :size="14" :stroke-width="1.8" />
+            <Plus :size="18" :stroke-width="1.9" />
             <span>Create</span>
           </button>
           <button
@@ -263,7 +263,7 @@ onUnmounted(() => {
             :aria-selected="mode === 'update'"
             @click="mode = 'update'"
           >
-            <Pencil :size="14" :stroke-width="1.8" />
+            <Pencil :size="18" :stroke-width="1.9" />
             <span>Update</span>
           </button>
           <button
@@ -274,7 +274,7 @@ onUnmounted(() => {
             :aria-selected="mode === 'delete'"
             @click="mode = 'delete'"
           >
-            <Trash2 :size="14" :stroke-width="1.8" />
+            <Trash2 :size="18" :stroke-width="1.9" />
             <span>Delete</span>
           </button>
         </div>
@@ -346,14 +346,27 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div class="field-group">
-              <label for="crud-owner" class="field-label">Assigned Member</label>
-              <select id="crud-owner" v-model="form.ownerSlug" class="field-input">
-                <option value="">Tidak ditentukan</option>
-                <option v-for="m in members" :key="m.id" :value="m.slug">
-                  {{ m.name }}
-                </option>
-              </select>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="crud-owner" class="field-label">Assigned Member</label>
+                <select id="crud-owner" v-model="form.ownerSlug" class="field-input">
+                  <option value="">Tidak ditentukan</option>
+                  <option v-for="m in members" :key="m.id" :value="m.slug">
+                    {{ m.name }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="crud-stack" class="field-label">Tech Stack (pisahkan dengan koma)</label>
+                <input
+                  id="crud-stack"
+                  v-model="form.techStackText"
+                  type="text"
+                  class="field-input"
+                  placeholder="Vue 3, Figma, Python"
+                />
+              </div>
             </div>
 
             <div class="field-group">
@@ -367,37 +380,28 @@ onUnmounted(() => {
               />
             </div>
 
-            <div class="field-group">
-              <label for="crud-stack" class="field-label">Tech Stack (pisahkan dengan koma)</label>
-              <input
-                id="crud-stack"
-                v-model="form.techStackText"
-                type="text"
-                class="field-input"
-                placeholder="Vue 3, Figma, Python"
-              />
-            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="crud-summary" class="field-label">Summary</label>
+                <textarea
+                  id="crud-summary"
+                  v-model="form.summary"
+                  rows="3"
+                  class="field-input field-textarea"
+                  placeholder="Ringkasan singkat proyek"
+                ></textarea>
+              </div>
 
-            <div class="field-group">
-              <label for="crud-summary" class="field-label">Summary</label>
-              <textarea
-                id="crud-summary"
-                v-model="form.summary"
-                rows="3"
-                class="field-input field-textarea"
-                placeholder="Ringkasan singkat proyek"
-              ></textarea>
-            </div>
-
-            <div class="field-group">
-              <label for="crud-bg" class="field-label">Background (opsional)</label>
-              <textarea
-                id="crud-bg"
-                v-model="form.background"
-                rows="2"
-                class="field-input field-textarea"
-                placeholder="Latar belakang masalah"
-              ></textarea>
+              <div class="field-group">
+                <label for="crud-bg" class="field-label">Background (opsional)</label>
+                <textarea
+                  id="crud-bg"
+                  v-model="form.background"
+                  rows="3"
+                  class="field-input field-textarea"
+                  placeholder="Latar belakang masalah"
+                ></textarea>
+              </div>
             </div>
 
             <label class="checkbox-row">
@@ -412,18 +416,19 @@ onUnmounted(() => {
             :class="`is-${feedback.type}`"
             role="status"
           >
-            <Check v-if="feedback.type === 'success'" :size="15" :stroke-width="1.8" />
+            <Check v-if="feedback.type === 'success'" :size="18" :stroke-width="1.8" />
             <span>{{ feedback.text }}</span>
           </p>
 
           <div class="form-actions">
-            <BaseButton variant="outline" size="md" @click="emit('close')">
+            <BaseButton variant="outline" size="lg" class="action-btn-lg" @click="emit('close')">
               Cancel
             </BaseButton>
             <BaseButton
               type="submit"
               variant="primary"
-              size="md"
+              size="lg"
+              class="action-btn-lg"
               :disabled="isSubmitting"
             >
               {{
@@ -448,25 +453,25 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background-color: rgba(17, 17, 17, 0.45);
-  backdrop-filter: blur(6px);
+  background-color: rgba(17, 17, 17, 0.5);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px;
 }
 
 .modal-panel {
   width: 100%;
-  max-width: 580px;
-  max-height: 88vh;
+  max-width: 920px;
+  max-height: 92vh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-card);
-  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.16);
+  box-shadow: 0 32px 76px rgba(17, 17, 17, 0.2);
 }
 
 .modal-header {
@@ -474,34 +479,36 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 18px 24px;
+  gap: 20px;
+  padding: 24px 32px;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .modal-title {
-  font-size: 18px;
+  font-size: 26px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink-primary);
 }
 
 .modal-sub {
-  margin-top: 2px;
-  font-size: 12px;
+  margin-top: 4px;
+  font-size: 14px;
   color: var(--ink-muted);
 }
 
 .close-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--ink-primary);
+  cursor: pointer;
   flex-shrink: 0;
 }
 
@@ -512,10 +519,10 @@ onUnmounted(() => {
 .modal-body {
   flex: 1;
   overflow-y: auto;
-  padding: 20px 24px 24px;
+  padding: 28px 32px 32px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 24px;
 }
 
 .modal-body > * {
@@ -525,8 +532,8 @@ onUnmounted(() => {
 .mode-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  padding: 4px;
+  gap: 8px;
+  padding: 6px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
@@ -536,13 +543,19 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 10px;
+  padding: 14px 20px;
   border-radius: var(--radius-pill);
-  font-size: 13px;
-  font-weight: 500;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--ink-secondary);
+  cursor: pointer;
   transition: all 0.2s var(--ease-editorial);
+}
+
+.mode-tab:hover:not(.is-active) {
+  color: var(--ink-primary);
 }
 
 .mode-tab.is-active {
@@ -553,37 +566,37 @@ onUnmounted(() => {
 .crud-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .field-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 18px;
 }
 
 .field-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .field-label {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink-primary);
 }
 
 .field-input {
   width: 100%;
-  padding: 9px 12px;
-  border-radius: 10px;
+  padding: 13px 16px;
+  border-radius: 12px;
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-canvas);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--ink-primary);
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .field-input:focus {
@@ -594,51 +607,59 @@ onUnmounted(() => {
 
 .field-textarea {
   resize: vertical;
+  min-height: 96px;
 }
 
 .checkbox-row {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 10px;
+  font-size: 15px;
   color: var(--ink-secondary);
   cursor: pointer;
 }
 
+.checkbox-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink-primary);
+}
+
 .delete-preview {
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: 20px 22px;
+  border-radius: 14px;
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-strong);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .delete-title {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--ink-primary);
 }
 
 .delete-meta {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-muted);
 }
 
 .delete-warn {
-  margin-top: 6px;
-  font-size: 12px;
+  margin-top: 8px;
+  font-size: 14px;
   color: var(--ink-secondary);
 }
 
 .feedback-msg {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 13px;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
   border: 1px solid var(--border-strong);
   background-color: var(--bg-subtle);
   color: var(--ink-primary);
@@ -652,14 +673,37 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  padding-top: 8px;
+  gap: 12px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-hairline);
 }
 
-@media (max-width: 560px) {
+.action-btn-lg {
+  min-height: 52px;
+  padding: 14px 30px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .modal-header {
+    padding: 20px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
   .field-row {
     grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .action-btn-lg {
+    width: 100%;
   }
 }
 </style>
