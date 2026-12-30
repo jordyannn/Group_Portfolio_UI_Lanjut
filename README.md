@@ -9,9 +9,8 @@ Website portfolio kelompok untuk mata kuliah **Pengembangan UI Lanjut**. Website
 - **Detail proyek** (`/projects/:id`): latar belakang, tujuan, fitur utama, tech stack, dan kontribusi tiap anggota.
 - **Profil anggota** (`/team/:id`): bio, focus areas, tools, tautan GitHub/LinkedIn, daftar proyek yang ditangani, serta (opsional) pengalaman kerja dan sertifikasi.
 - **Contact** (`/contact`): formulir kontak dengan validasi input dan tombol salin email tim.
-- **Integrasi API**: data proyek diambil dari [DummyJSON](https://dummyjson.com) melalui HTTP GET, lengkap dengan simulasi status **Live / Loading / Error / Empty**.
-- **Easter egg** (`/tower`): mini game *Tower Stack*.
-- Animasi scroll dengan GSAP dan smooth scrolling dengan Lenis, tampilan responsif untuk HP dan laptop.
+- **Integrasi API**: data proyek diambil dari [MockAPI](https://mockapi.io) melalui HTTP GET.
+- Tampilan responsif untuk HP dan laptop.
 
 ## Tech Stack
 
