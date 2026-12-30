@@ -13,7 +13,8 @@ const route = useRoute();
 const { state, loadProjects } = usePortfolio();
 
 const project = computed(() => {
-  return state.projects.find((p) => p.id === route.params.id) || null;
+  const paramId = String(route.params.id || '');
+  return state.projects.find((p) => p.id === paramId || (p.slug && p.slug === paramId)) || null;
 });
 
 function isDesignCategory(category = '') {
@@ -290,11 +291,6 @@ onMounted(async () => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.06);
-}
-
-.case-img.is-color {
-  filter: none;
 }
 
 .case-placeholder {

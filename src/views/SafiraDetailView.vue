@@ -20,14 +20,29 @@ import { usePortfolio } from '../stores/usePortfolio';
 const router = useRouter();
 const { state, loadProjects } = usePortfolio();
 
-const member = safiraProfile;
+const member = computed(() => {
+  const fromApi = state.teamMembers.find((m) => m.id === 'safira' && !m.isPending);
+  return fromApi || safiraProfile;
+});
 
-const memberProjects = computed(() =>
-  safiraProjects.map((project) => ({
+const memberProjects = computed(() => {
+  const apiEntries = state.projects
+    .filter((p) => !p.isPending)
+    .map((project) => {
+      const contribution = project.contributions.find((c) => c.memberId === 'safira');
+      return contribution ? { project, contribution } : null;
+    })
+    .filter(Boolean);
+
+  if (apiEntries.length > 0) {
+    return apiEntries;
+  }
+
+  return safiraProjects.map((project) => ({
     project,
     contribution: project.contributions[0]
-  }))
-);
+  }));
+});
 
 function isDesignCategory(category = '') {
   return category.toLowerCase().includes('ui/ux') || category.toLowerCase().includes('design');

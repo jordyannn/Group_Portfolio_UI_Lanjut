@@ -33,7 +33,15 @@ const selectedApiId = ref('');
 const isSubmitting = ref(false);
 const feedback = reactive({ type: '', text: '' });
 
-const categoryOptions = ['Web App', 'Design System', 'Data & API', 'Pending'];
+const baseCategories = ['Web App', 'UI/UX Design', 'Design System', 'Data & API', 'Pending'];
+
+const categoryOptions = computed(() => {
+  const current = form.category?.trim();
+  if (current && !baseCategories.includes(current)) {
+    return [...baseCategories, current];
+  }
+  return baseCategories;
+});
 
 const form = reactive({
   title: '',
@@ -105,6 +113,9 @@ watch(selectedApiId, () => {
 });
 
 function buildPayload() {
+  const isUpdate = Boolean(selectedProject.value && mode.value === 'update');
+  const existing = isUpdate ? selectedProject.value : null;
+
   const owner = props.members.find(
     (m) => m.slug === form.ownerSlug || m.id === form.ownerSlug
   );
@@ -113,7 +124,18 @@ function buildPayload() {
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const existingOwnerContrib =
+    existing && owner
+      ? existing.contributions?.find(
+          (c) => c.memberId === owner.slug || String(c.userId) === String(owner.apiId)
+        )
+      : null;
+
   return {
+    ...(existing?.slug ? { slug: existing.slug } : {}),
+    ...(existing?.repoUrl ? { repoUrl: existing.repoUrl } : {}),
+    ...(existing?.demoUrl ? { demoUrl: existing.demoUrl } : {}),
+    ...(existing?.designUrl ? { designUrl: existing.designUrl } : {}),
     title: form.title.trim(),
     category: form.category,
     year: form.year.trim() || '2026',
@@ -124,20 +146,18 @@ function buildPayload() {
     techStack: techStack.length ? techStack : ['To be added'],
     summary: form.summary.trim(),
     background: form.background.trim(),
-    objectives: selectedProject.value && mode.value === 'update'
-      ? selectedProject.value.objectives || []
-      : [],
-    features: selectedProject.value && mode.value === 'update'
-      ? selectedProject.value.features || []
-      : [],
+    objectives: existing ? existing.objectives || [] : [],
+    features: existing ? existing.features || [] : [],
     contributions: owner
       ? [
           {
             userId: owner.apiId,
             memberSlug: owner.slug,
-            memberName: owner.name,
-            role: owner.role,
-            task: form.summary.trim() || `Kontribusi pada ${form.title.trim()}.`
+            role: existingOwnerContrib?.role || owner.role,
+            task:
+              existingOwnerContrib?.task ||
+              form.summary.trim() ||
+              `Kontribusi pada ${form.title.trim()}.`
           }
         ]
       : []

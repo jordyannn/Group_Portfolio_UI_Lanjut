@@ -379,17 +379,23 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .card-name {
   font-size: 32px;
   line-height: 1.05;
   color: var(--ink-primary);
+  max-width: 18ch;
+  overflow-wrap: break-word;
 }
 
 .card-role {
   font-size: 13px;
+  line-height: 1.4;
   color: var(--ink-muted);
+  max-width: 32ch;
+  overflow-wrap: break-word;
 }
 
 /* Open Editorial Right Details Column */
@@ -397,6 +403,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .details-eyebrow {

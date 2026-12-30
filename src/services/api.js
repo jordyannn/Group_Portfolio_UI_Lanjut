@@ -22,14 +22,19 @@ function normalizeUser(raw, index) {
     slug,
     name: raw.name || 'To be added',
     role: raw.role || 'To be added',
+    location: raw.location || 'Jakarta, ID',
     isPending,
     tilt: typeof raw.tilt === 'number' ? raw.tilt : (DEFAULT_TILTS[index] ?? 0),
     avatar: raw.avatar || '',
+    avatarPosition: raw.avatarPosition || '',
     skills: Array.isArray(raw.skills) && raw.skills.length ? raw.skills : ['To be added'],
     tools: Array.isArray(raw.tools) ? raw.tools : [],
     bio: raw.bio || 'Profil anggota tim akan segera ditambahkan.',
     github: raw.github || '',
-    linkedin: raw.linkedin || ''
+    linkedin: raw.linkedin || '',
+    email: raw.email || '',
+    experiences: Array.isArray(raw.experiences) ? raw.experiences : [],
+    certifications: Array.isArray(raw.certifications) ? raw.certifications : []
   };
 }
 
@@ -65,6 +70,7 @@ function normalizeProject(raw, usersByApiId, usersBySlug) {
 
   return {
     id: `proj-${raw.id}`,
+    slug: raw.slug ? String(raw.slug) : '',
     apiId: String(raw.id),
     userId: owner ? owner.apiId : String(raw.userId || ''),
     ownerSlug: owner ? owner.slug : String(raw.ownerSlug || '').toLowerCase(),
@@ -78,6 +84,10 @@ function normalizeProject(raw, usersByApiId, usersBySlug) {
     features: Array.isArray(raw.features) ? raw.features : [],
     techStack: Array.isArray(raw.techStack) && raw.techStack.length ? raw.techStack : ['To be added'],
     thumbnail: raw.thumbnail || '',
+    colorThumbnail: raw.colorThumbnail !== false,
+    repoUrl: raw.repoUrl || '',
+    demoUrl: raw.demoUrl || '',
+    designUrl: raw.designUrl || '',
     contributions
   };
 }

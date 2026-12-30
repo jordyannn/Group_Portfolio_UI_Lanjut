@@ -6,7 +6,7 @@ import {
   deleteProject as apiDeleteProject
 } from '../services/api';
 
-const CATEGORIES = ['All', 'Web App', 'Design System', 'Data & API'];
+const CATEGORIES = ['All', 'Web App', 'UI/UX Design', 'Design System', 'Data & API'];
 
 const state = reactive({
   teamMembers: [],
@@ -26,7 +26,9 @@ export function usePortfolio() {
     const q = state.searchQuery.trim().toLowerCase();
     return state.projects.filter((project) => {
       const matchCategory =
-        state.selectedCategory === 'All' || project.category === state.selectedCategory;
+        state.selectedCategory === 'All' ||
+        project.category === state.selectedCategory ||
+        project.category.startsWith(state.selectedCategory);
       if (!matchCategory) return false;
       if (!q) return true;
 

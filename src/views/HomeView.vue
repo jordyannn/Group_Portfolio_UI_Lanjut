@@ -272,6 +272,7 @@ onMounted(async () => {
 
 .hero-card-slot {
   width: 100%;
+  min-width: 0;
   display: flex;
   justify-content: center;
 }

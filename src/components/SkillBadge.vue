@@ -29,15 +29,17 @@ defineProps({
 .skill-badge {
   display: inline-flex;
   align-items: center;
+  max-width: min(100%, 24ch);
   padding: 5px 12px;
-  border-radius: var(--radius-pill);
+  border-radius: 14px;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-primary);
-  line-height: 1.2;
-  white-space: nowrap;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
   transition: transform 0.3s var(--ease-editorial), border-color 0.3s var(--ease-editorial);
 }
 

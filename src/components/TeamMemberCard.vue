@@ -127,6 +127,7 @@ onUnmounted(() => {
 .member-card {
   width: 100%;
   max-width: 340px;
+  min-width: 0;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
@@ -167,18 +168,24 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .member-name {
   font-size: 26px;
   line-height: 1.08;
   color: var(--ink-primary);
+  max-width: 18ch;
+  overflow-wrap: break-word;
 }
 
 .member-role {
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.4;
   color: var(--ink-muted);
+  max-width: 28ch;
+  overflow-wrap: break-word;
 }
 
 .portrait-frame {
@@ -228,6 +235,8 @@ onUnmounted(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  width: 100%;
+  min-width: 0;
   gap: 8px;
   padding-top: 4px;
 }

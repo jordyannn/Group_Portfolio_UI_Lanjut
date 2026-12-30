@@ -77,6 +77,7 @@ const emit = defineEmits(['inspect']);
 <style scoped>
 .project-card-root {
   height: 100%;
+  min-width: 0;
   padding-bottom: 20px;
 }
 
@@ -122,6 +123,7 @@ const emit = defineEmits(['inspect']);
   position: absolute;
   top: 10px;
   left: 10px;
+  max-width: calc(100% - 20px);
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.92);
@@ -129,6 +131,7 @@ const emit = defineEmits(['inspect']);
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-primary);
+  overflow-wrap: break-word;
 }
 
 .card-body {
@@ -154,12 +157,15 @@ const emit = defineEmits(['inspect']);
   letter-spacing: -0.02em;
   color: var(--ink-primary);
   line-height: 1.25;
+  max-width: 28ch;
+  overflow-wrap: break-word;
 }
 
 .project-summary {
   font-size: 14px;
   line-height: 1.55;
   color: var(--ink-secondary);
+  overflow-wrap: break-word;
 }
 
 .tech-list {
