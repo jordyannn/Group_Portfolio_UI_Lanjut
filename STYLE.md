@@ -67,10 +67,3 @@ Alih-alih gradasi ungu gelap, hologram di atas kanvas terang menggunakan proyeks
   - Nama & role ditempatkan tepat di bawah pedestal (`margin-top: 18px`).
 
 ---
-
-## 4. Aturan Anti-Slop (Yang Dilarang Keras)
-1. **Dilarang memakai label *screaming uppercase*** (seperti `OVERVIEW`, `FEATURES`, `SKILLS`) — gunakan *sentence case* yang tenang (`Profile`, `Focus Areas`, `Selected Works`).
-2. **Dilarang memakai *vanity stats* atau *fake progress bars*** (misal: `99%`, `10x`, bar persentase keahlian tanpa dasar).
-3. **Dilarang memakai emoji sebagai ikon** — gunakan ikon vektor garis tipis seragam (`stroke-width: 1.6`).
-4. **Satu aksi utama per kartu/layar** — hindari penumpukan badge, chip, atau tombol sekunder yang tidak perlu.
-5. **Motion yang terukur** — transisi `cubic-bezier(0.22, 1, 0.36, 1)` (`300ms–550ms`), hanya untuk perpindahan carousel dan pergantian figur hologram.
