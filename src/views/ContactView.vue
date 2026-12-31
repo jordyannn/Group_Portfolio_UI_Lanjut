@@ -1,6 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue';
-import { ArrowLeft, ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-vue-next';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-vue-next';
+import BreadcrumbNav from '../components/ui/BreadcrumbNav.vue';
 
 const teamEmail = 'hello@group4.id';
 const copied = ref(false);
@@ -48,10 +49,7 @@ function resetForm() {
 <template>
   <section class="page-section">
     <div class="container contact-container">
-      <RouterLink to="/" class="back-link">
-        <ArrowLeft :size="15" :stroke-width="1.6" />
-        <span>Back to Home</span>
-      </RouterLink>
+      <BreadcrumbNav :items="[{ label: 'Home', to: '/' }, { label: 'Contact' }]" />
 
       <div class="contact-layout">
         <div class="contact-info">
@@ -178,20 +176,6 @@ function resetForm() {
 
 .contact-container {
   max-width: 1080px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  margin-bottom: 28px;
-}
-
-.back-link:hover {
-  color: var(--ink-primary);
 }
 
 .contact-layout {

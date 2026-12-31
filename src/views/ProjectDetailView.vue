@@ -1,8 +1,9 @@
 <script setup>
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-vue-next';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-vue-next';
 
+import BreadcrumbNav from '../components/ui/BreadcrumbNav.vue';
 import BaseCard from '../components/base/BaseCard.vue';
 import BaseButton from '../components/base/BaseButton.vue';
 import SkillBadge from '../components/SkillBadge.vue';
@@ -26,10 +27,7 @@ onMounted(async () => {
 <template>
   <section class="page-section">
     <div class="container detail-container">
-      <RouterLink to="/projects" class="back-link">
-        <ArrowLeft :size="15" :stroke-width="1.6" />
-        <span>Back to Projects</span>
-      </RouterLink>
+      <BreadcrumbNav :items="[{ label: 'Home', to: '/' }, { label: 'Projects', to: '/projects' }, { label: project?.title || 'Detail' }]" />
 
       <StateFeedback v-if="state.status === 'loading'" type="loading" />
 
@@ -163,20 +161,6 @@ onMounted(async () => {
 
 .detail-container {
   max-width: 1200px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  margin-bottom: var(--space-6);
-}
-
-.back-link:hover {
-  color: var(--ink-primary);
 }
 
 .asym-layout {

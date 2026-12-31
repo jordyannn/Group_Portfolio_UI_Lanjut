@@ -1,8 +1,7 @@
 <script setup>
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { ArrowLeft } from 'lucide-vue-next';
-
+import BreadcrumbNav from '../components/ui/BreadcrumbNav.vue';
 import SearchBar from '../components/features/SearchBar.vue';
 import CategoryFilter from '../components/features/CategoryFilter.vue';
 import ProjectGrid from '../components/features/ProjectGrid.vue';
@@ -31,10 +30,7 @@ onMounted(async () => {
 <template>
   <section class="page-section">
     <div class="container">
-      <RouterLink to="/" class="back-link">
-        <ArrowLeft :size="15" :stroke-width="1.6" />
-        <span>Back to Home</span>
-      </RouterLink>
+      <BreadcrumbNav :items="[{ label: 'Home', to: '/' }, { label: 'Projects' }]" />
 
       <div class="page-header">
         <div>
@@ -71,20 +67,6 @@ onMounted(async () => {
 <style scoped>
 .page-section {
   padding-block: 48px 96px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  margin-bottom: 24px;
-}
-
-.back-link:hover {
-  color: var(--ink-primary);
 }
 
 .page-header {

@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { ArrowLeft, ArrowUpRight, Github, Linkedin } from 'lucide-vue-next';
+import { ArrowUpRight, Github, Linkedin } from 'lucide-vue-next';
+import BreadcrumbNav from '../components/ui/BreadcrumbNav.vue';
 
 import SkillBadge from '../components/SkillBadge.vue';
 import StateFeedback from '../components/StateFeedback.vue';
@@ -36,10 +37,7 @@ onMounted(async () => {
 <template>
   <section class="page-section">
     <div class="container member-container">
-      <RouterLink to="/#team" class="back-link">
-        <ArrowLeft :size="15" :stroke-width="1.6" />
-        <span>Back to Team</span>
-      </RouterLink>
+      <BreadcrumbNav :items="[{ label: 'Home', to: '/' }, { label: 'Team', to: '/#team' }, { label: member?.name || 'Member' }]" />
 
       <div v-if="!member" class="not-found-box">
         <h1 class="not-found-title">Member not found</h1>
@@ -214,20 +212,6 @@ onMounted(async () => {
 
 .member-container {
   max-width: 980px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  margin-bottom: 28px;
-}
-
-.back-link:hover {
-  color: var(--ink-primary);
 }
 
 .profile-hero {
